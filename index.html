@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexcent - Landing Page</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* --- Общие стили --- */
+        :root {
+            --primary-color: #2196F3; /* Синий из вашего макета */
+            --secondary-color: #263238; /* Темный текст */
+            --text-gray: #717171;
+            --white: #ffffff;
+            --bg-light: #F5F7FA;
+            --bg-footer: #263238;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--secondary-color);
+            line-height: 1.5;
+        }
+
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 32px;
+            border-radius: 4px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: var(--white);
+            border: none;
+        }
+
+        .btn-primary:hover { background-color: #1976D2; }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--primary-color);
+            border: 1px solid var(--primary-color);
+        }
+
+        h1, h2, h3 { font-weight: 600; margin-bottom: 1rem; }
+        p { color: var(--text-gray); margin-bottom: 1.5rem; }
+
+        /* --- Header --- */
+        header {
+            background-color: var(--bg-light); /* Или белый, зависит от точного оттенка */
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+        
+        .nav-links a:hover { color: var(--primary-color); }
+
+        .auth-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            background-color: var(--bg-light);
+            padding: 80px 0;
+        }
+        
+        .hero .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .hero-content { max-width: 600px; }
+        
+        .hero h1 {
+            font-size: 4rem;
+            line-height: 1.2;
+            color: var(--secondary-color);
+        }
+        
+        .hero h1 span { color: var(--primary-color); }
+
+        .hero-img img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        /* --- Clients --- */
+        .clients {
+            padding: 40px 0;
+            text-align: center;
+        }
+        
+        .clients-logos {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 30px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .clients-logos img { height: 30px; opacity: 0.6; }
+
+        /* --- Community (Features) --- */
+        .community {
+            padding: 60px 0;
+            text-align: center;
+        }
+
+        .community-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .card {
+            padding: 30px;
+            background: var(--white);
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            transition: 0.3s;
+        }
+
+        .card:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+        .card-icon { margin-bottom: 20px; }
+        .card h3 { font-size: 1.5rem; }
+
+        /* --- Unlock / Feature Sections (Left Img, Right Text) --- */
+        .feature-section {
+            padding: 60px 0;
+        }
+
+        .feature-section .container {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .feature-content { flex: 1; }
+        .feature-img { flex: 1; }
+        .feature-img img { width: 100%; }
+
+        /* --- Stats Section --- */
+        .stats {
+            background-color: var(--bg-light);
+            padding: 60px 0;
+        }
+        
+        .stats .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .stat-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .stat-item h3 { margin: 0; font-size: 1.5rem; }
+        .stat-item p { margin: 0; font-size: 0.9rem; }
+
+        /* --- Testimonial (Tesla) --- */
+        .testimonial {
+            padding: 60px 0;
+            background-color: var(--bg-light);
+        }
+
+        /* --- Marketing / Blog --- */
+        .marketing { padding: 60px 0; }
+        
+        .marketing-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .blog-card {
+            position: relative;
+        }
+        
+        .blog-card img {
+            width: 100%;
+            border-radius: 8px;
+        }
+        
+        .blog-content {
+            background: #fff;
+            padding: 15px;
+            margin: -50px 20px 0 20px;
+            position: relative;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        /* --- Pre-Footer CTA --- */
+        .cta-footer {
+            padding: 80px 0;
+            text-align: center;
+            background-color: var(--bg-light);
+        }
+        
+        .cta-footer h2 {
+            font-size: 3rem;
+            max-width: 800px;
+            margin: 0 auto 30px;
+        }
+
+        /* --- Footer --- */
+        footer {
+            background-color: var(--bg-footer);
+            color: var(--white);
+            padding: 60px 0;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1.5fr;
+            gap: 40px;
+        }
+
+        .footer-col h4 { margin-bottom: 20px; font-size: 1.2rem; }
+        .footer-col ul li { margin-bottom: 10px; }
+        .footer-col ul li a { color: #d9d9d9; font-size: 0.9rem; }
+        
+        .subscribe-form {
+            position: relative;
+        }
+        
+        .subscribe-form input {
+            width: 100%;
+            padding: 10px;
+            border-radius: 4px;
+            border: none;
+            background: #3c4b54;
+            color: white;
+        }
+
+        /* --- Mobile Responsive --- */
+        @media (max-width: 768px) {
+            .hero .container, 
+            .feature-section .container,
+            .stats .container,
+            .footer-grid {
+                flex-direction: column;
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .nav-links { display: none; } /* Скрываем меню для простоты на моб */
+            .hero h1 { font-size: 2.5rem; }
+            .marketing-grid { grid-template-columns: 1fr; }
+            .feature-section { flex-direction: column-reverse; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">
+                    <svg width="35" height="24" viewBox="0 0 35 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M19.0816 2.8636L22.6186 6.37255L24.9317 4.07843L19.0816 -2.38419e-07L13.2314 5.80392L16.7685 9.31287L19.0816 2.8636Z" fill="#2196F3"/><path d="M9.81669 13.9161L5.60269 18.0963L3.28956 15.8021L9.13963 10L14.9897 15.8039L11.4526 19.3129L9.81669 13.9161Z" fill="#2196F3"/></svg>
+                    <span>Nexcent</span>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">Service</a></li>
+                    <li><a href="#">Feature</a></li>
+                    <li><a href="#">Product</a></li>
+                    <li><a href="#">Testimonial</a></li>
+                    <li><a href="#">FAQ</a></li>
+                </ul>
+                <div class="auth-buttons">
+                    <a href="#" class="btn btn-primary" style="background:none; color: var(--primary-color);">Login</a>
+                    <a href="#" class="btn btn-primary">Sign up</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Lessons and insights <br> <span>from 8 years</span></h1>
+                <p>Where to grow your business as a photographer: site or social media?</p>
+                <a href="#" class="btn btn-primary">Register</a>
+            </div>
+            <div class="hero-img">
+                <img src="https://placehold.co/400x300/2196F3/ffffff?text=Illustration" alt="Hero Illustration">
+            </div>
+        </div>
+    </section>
+
+    <section class="clients">
+        <div class="container">
+            <h2>Our Clients</h2>
+            <p>We have been working with some Fortune 500+ clients</p>
+            <div class="clients-logos">
+                <img src="https://placehold.co/50x50?text=L1" alt="Logo">
+                <img src="https://placehold.co/50x50?text=L2" alt="Logo">
+                <img src="https://placehold.co/50x50?text=L3" alt="Logo">
+                <img src="https://placehold.co/50x50?text=L4" alt="Logo">
+                <img src="https://placehold.co/50x50?text=L5" alt="Logo">
+                <img src="https://placehold.co/50x50?text=L6" alt="Logo">
+            </div>
+        </div>
+    </section>
+
+    <section class="community">
+        <div class="container">
+            <h2>Manage your entire community <br> in a single system</h2>
+            <p>Who is Nextcent suitable for?</p>
+            <div class="community-grid">
+                <div class="card">
+                    <div class="card-icon"><img src="https://placehold.co/50x50/e8f5e9/2196F3?text=Icon" alt="icon"></div>
+                    <h3>Membership Organisations</h3>
+                    <p>Our membership management software provides full automation of membership renewals and payments</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon"><img src="https://placehold.co/50x50/e8f5e9/2196F3?text=Icon" alt="icon"></div>
+                    <h3>National Associations</h3>
+                    <p>Our membership management software provides full automation of membership renewals and payments</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon"><img src="https://placehold.co/50x50/e8f5e9/2196F3?text=Icon" alt="icon"></div>
+                    <h3>Clubs And Groups</h3>
+                    <p>Our membership management software provides full automation of membership renewals and payments</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="feature-section">
+        <div class="container">
+            <div class="feature-img">
+                <img src="https://placehold.co/400x300/white/2196F3?text=Mobile+Login" alt="Feature">
+            </div>
+            <div class="feature-content">
+                <h2>The unseen of spending three years at Pixelgrade</h2>
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed sit amet justo ipsum. Sed accumsan quam vitae est varius fringilla. Pellentesque placerat vestibulum lorem sed porta. Nullam mattis tristique iaculis.</p>
+                <a href="#" class="btn btn-primary">Learn More</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats">
+        <div class="container">
+            <div class="stats-content">
+                <h2>Helping a local <br> <span style="color:var(--primary-color)">business reinvent itself</span></h2>
+                <p>We reached here with our hard work and dedication</p>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <img src="https://placehold.co/30/transparent/2196F3?text=Users" alt="icon">
+                    <div>
+                        <h3>2,245,341</h3>
+                        <p>Members</p>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <img src="https://placehold.co/30/transparent/2196F3?text=Club" alt="icon">
+                    <div>
+                        <h3>46,328</h3>
+                        <p>Clubs</p>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <img src="https://placehold.co/30/transparent/2196F3?text=Click" alt="icon">
+                    <div>
+                        <h3>828,867</h3>
+                        <p>Event Bookings</p>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <img src="https://placehold.co/30/transparent/2196F3?text=Pay" alt="icon">
+                    <div>
+                        <h3>1,926,436</h3>
+                        <p>Payments</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="feature-section">
+        <div class="container">
+            <div class="feature-img">
+                <img src="https://placehold.co/400x300/white/2196F3?text=Mobile+Design" alt="Feature">
+            </div>
+            <div class="feature-content">
+                <h2>How to design your site footer like we did</h2>
+                <p>Donec a eros justo. Fusce egestas tristique ultrices. Nam tempor, augue nec tincidunt molestie, massa nunc varius arcu, at scelerisque elit erat a magna. Donec quis erat at libero ultrices mollis.</p>
+                <a href="#" class="btn btn-primary">Learn More</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="testimonial">
+        <div class="container" style="display:flex; gap:40px; align-items:center;">
+            <div style="flex:1;">
+                 <img src="https://placehold.co/300x300/black/white?text=Tesla+Logo" style="width:100%; border-radius:8px;" alt="Tesla">
+            </div>
+            <div style="flex:2;">
+                <p style="color: #000; font-weight: 500;">"Maecenas dignissim justo eget nulla rutrum molestie. Maecenas lobortis sem dui, vel rutrum risus tincidunt ullamcorper. Proin eu enim metus. Vivamus sed libero ornare, tristique quam in, gravida enim. Nullam ut molestie arcu, at hendrerit elit."</p>
+                <h4 style="color: var(--primary-color);">Tim Smith</h4>
+                <p>British Dragon Boat Racing Association</p>
+                <div class="clients-logos" style="justify-content: flex-start; gap: 30px;">
+                    <img src="https://placehold.co/40x40?text=L1" alt="Logo">
+                    <img src="https://placehold.co/40x40?text=L2" alt="Logo">
+                    <a href="#" style="color:var(--primary-color); font-weight:600;">Meet all customers →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="marketing">
+        <div class="container">
+            <h2 style="text-align:center;">Caring is the new marketing</h2>
+            <p style="text-align:center; max-width:600px; margin:0 auto 40px auto;">The Nexcent blog is the best place to read about the latest membership insights, trends and more.</p>
+            
+            <div class="marketing-grid">
+                <div class="blog-card">
+                    <img src="https://placehold.co/300x200/gray/white?text=Image+1" alt="Blog">
+                    <div class="blog-content">
+                        <h4>Creating Streamlined Safeguarding Processes with OneRen</h4>
+                        <br>
+                        <a href="#" style="color:var(--primary-color); font-weight:600;">Readmore →</a>
+                    </div>
+                </div>
+                 <div class="blog-card">
+                    <img src="https://placehold.co/300x200/gray/white?text=Image+2" alt="Blog">
+                    <div class="blog-content">
+                        <h4>What are your safeguarding responsibilities and how can you manage them?</h4>
+                        <br>
+                        <a href="#" style="color:var(--primary-color); font-weight:600;">Readmore →</a>
+                    </div>
+                </div>
+                 <div class="blog-card">
+                    <img src="https://placehold.co/300x200/gray/white?text=Image+3" alt="Blog">
+                    <div class="blog-content">
+                        <h4>Revamping the Membership Model with Triathlon Australia</h4>
+                        <br>
+                        <a href="#" style="color:var(--primary-color); font-weight:600;">Readmore →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-footer">
+        <div class="container">
+            <h2>Pellentesque suscipit <br> fringilla libero eu.</h2>
+            <a href="#" class="btn btn-primary">Get a Demo →</a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="logo" style="margin-bottom: 20px;">
+                        <svg width="35" height="24" viewBox="0 0 35 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M19.0816 2.8636L22.6186 6.37255L24.9317 4.07843L19.0816 -2.38419e-07L13.2314 5.80392L16.7685 9.31287L19.0816 2.8636Z" fill="#2196F3"/><path d="M9.81669 13.9161L5.60269 18.0963L3.28956 15.8021L9.13963 10L14.9897 15.8039L11.4526 19.3129L9.81669 13.9161Z" fill="#2196F3"/></svg>
+                        <span>Nexcent</span>
+                    </div>
+                    <p style="color: #d9d9d9;">Copyright © 2025 Nexcent ltd.<br>All rights reserved</p>
+                    <div class="social-icons">
+                        </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="#">About us</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Contact us</a></li>
+                        <li><a href="#">Pricing</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#">Help center</a></li>
+                        <li><a href="#">Terms of service</a></li>
+                        <li><a href="#">Legal</a></li>
+                        <li><a href="#">Privacy policy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Stay up to date</h4>
+                    <form class="subscribe-form">
+                        <input type="email" placeholder="Your email address">
+                    </form>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
